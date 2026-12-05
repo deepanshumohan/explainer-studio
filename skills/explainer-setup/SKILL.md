@@ -48,7 +48,8 @@ Ask the user to drop in what they have now; more can be added any time. Then:
      - macOS: `~/Library/Preferences/Adobe/After Effects/<version>/Scripts/ScriptUI Panels/`; the app folder in /Applications is root-owned.
      - Windows: the `Scripts\ScriptUI Panels` folder under AE's install.
    - **Without the `claude` command** (the desktop app), add the server to `mcpServers` in `~/.claude.json` instead.
-   - **In AE:** Window → `mcp-bridge-auto.jsx`, tick "Auto-run commands", and keep the panel open.
+   - **In AE:** Window → `mcp-bridge-auto.jsx`, tick "Auto-run commands", and keep the panel open. You can open it for the user with `zsh KIT/run-ae.sh 'app.executeCommand(app.findMenuCommandId("mcp-bridge-auto.jsx")); return "ok";'`.
+   - The panel only checks for commands while AE is the front app. If `check-bridge` times out with the panel open, ask the user to click into AE once and try again; builds never depend on it.
    - **Restart Claude Code** so the MCP's tools load. Then ask it to "check the After Effects bridge"; it should report `versionMatch: true`.
 4. **The fallback that always works:** `zsh KIT/run-ae.sh 'return app.version;'` runs scripts through AppleScript with no panel. The bridge panel stops responding when AE isn't the front app, so long builds use this runner. macOS asks once for permission to control After Effects; tell the user to click OK. On Windows the equivalent is `AfterFX.exe -r <script.jsx>`.
 5. **Fonts.** `zsh KIT/run-ae.sh '$.evalFile("KIT/fonts.jsx"); return listFonts("<family>");'` gives the brand fonts' PostScript names as AE sees them. Install any that are missing before the first build.
@@ -113,8 +114,9 @@ Write `<workspace>/explainer.config.json`:
 ```
 Then prove the chain with a 3-second test:
 ```
-zsh KIT/run-ae.sh 'if (app.project && app.project.file) app.project.save(); $.evalFile("KIT/ae-lib.jsx"); app.newProject(); var K = ExplainerKit({ ep: "<workspace>", cues: { cues: { END: 3 }, lines: [] } }); K.shot("S01 Test", 0, "primary", function (c) { K.cap(c, "it", "works", 0, 0.2); }); return K.assemble({ name: "Setup test", end: 3 });'
+zsh KIT/run-ae.sh 'if (app.project && app.project.dirty) return "UNSAVED"; if (app.project && app.project.file) app.project.save(); app.newProject(); $.evalFile("KIT/ae-lib.jsx"); var K = ExplainerKit({ ep: "<workspace>", cues: { cues: { END: 3 }, lines: [] } }); K.shot("S01 Test", 0, "primary", function (c) { K.cap(c, "it", "works", 0, 0.2); }); var r = K.assemble({ name: "Setup test", end: 3 }); var comp; for (var i = 1; i <= app.project.numItems; i++) if (app.project.item(i).name == "Setup test") comp = app.project.item(i); comp.saveFrameToPng(2, new File("<workspace>/setup-test.png")); $.sleep(3000); app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES); return r.comp + ", " + r.shots + " shot, " + r.duration + " s";'
 ```
-- Look at a frame: with the MCP's see-frame, or by rendering frames 0–60 with aerender.
-- Close the test project without saving; never `save()` an untitled project, because it opens a Save As dialog that blocks.
+- If it returns `UNSAVED`, the user has unsaved work open: ask them to save or close it, then run it again. Never discard it yourself.
+- Look at `<workspace>/setup-test.png`: the primary colour field with "it works" in the brand fonts.
+- The test closes its own project without saving, so the next `app.newProject()` doesn't stop on a "Save changes?" dialog. Never `save()` an untitled project either: that opens a Save As dialog that blocks.
 - Tell the user what's connected and what was skipped. Next they can ask for an explainer on any topic.

@@ -50,10 +50,10 @@ Check-ins are marked ✋. Ask with AskUserQuestion, recommended option first, so
 6. **Cue timing:** write `cues.config.json` (a named cue for every word a cut or caption lands on), then `node KIT/cues.mjs <episode>` → `ae/cues.json`. Check that "words heard" is close to the script's count and look at any "guessed" words.
 7. **After Effects build** ([references/after-effects.md](references/after-effects.md)):
    - Write `ae/build.jsx` from the approved board, one `K.shot` per panel, starting from [references/example-build.jsx](references/example-build.jsx) and `KIT/ae-lib.jsx`.
-   - Build in the background: `zsh KIT/run-ae.sh 'if (app.project && app.project.file) app.project.save(); app.newProject(); var EP="<episode>", KIT="<kit>"; $.evalFile(EP + "/ae/build.jsx"); var r = build(EP, KIT); app.project.save(new File(EP + "/ae/<slug>.aep")); return r;'`.
+   - Build in the background: `zsh KIT/run-ae.sh 'if (app.project && app.project.dirty && !app.project.file) return "UNSAVED"; if (app.project && app.project.file) app.project.save(); app.newProject(); var EP="<episode>", KIT="<kit>"; $.evalFile(EP + "/ae/build.jsx"); var r = build(EP, KIT); app.project.save(new File(EP + "/ae/<slug>.aep")); return r;'`.
    - Never call `app.project.save()` on an untitled project: it opens a Save As dialog that blocks the script until someone clicks it.
    - With the After Effects MCP connected (config `ae.mcp`), use its `see-frame` and `contact-sheet` tools to look at shots while fixing them, and `check-bridge` if it stops answering. Run long builds through `run-ae.sh`, because the MCP's panel pauses when AE is in the background.
-   - If the user has unsaved work open, ask before replacing it.
+   - If it returns `UNSAVED`, the user has an untitled project with unsaved work open: ask them to save or close it. Never discard it yourself.
 8. **Master and cuts:**
    - Render the master with aerender. Run `zsh KIT/review.sh` and mix to −14 LUFS / ≤ −1 dB peak.
    - Make the two cuts under 30 s with `KIT/cutdown.jsx` ([references/cutdowns.md](references/cutdowns.md)): the quick product cut and the story cut. Render and review each.
