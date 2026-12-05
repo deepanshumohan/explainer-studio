@@ -27,7 +27,7 @@ A row can also be `[otherComp, in, out, label]`, to splice in a comp with a re-v
 If a cut needs a line said differently (a shorter or corrected meaning, say), re-voice just that line (voice.md). Build it into its own comp from copies of the shots it covers, with any changed card swapped by `replaceSource`, and splice that comp in as a row.
 
 ## Check
-Render each cut and run `kit/review.sh`. Then pull stills on both sides of every cut and look at them. Report:
+Render each cut and run `zsh kit/review.sh`. Then pull stills on both sides of every cut and look at them. Report:
 - the length (under 30 s);
 - the loudness;
 - anything orphaned (a tag or caption whose line was cut).

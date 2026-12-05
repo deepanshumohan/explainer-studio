@@ -28,7 +28,7 @@ Ask where explainers should live (default `~/Explainers`). Create:
 Put a one-line `README.txt` in each references folder saying what goes there. Write `${CLAUDE_PLUGIN_DATA}/workspace.json` as `{ "workspace": "<absolute path>" }` so later sessions find it.
 
 Ask the user to drop in what they have now; more can be added any time. Then:
-- **For each file in `style/`:** run `KIT/ref-shots.sh <video> references/style/<name>` (cuts, median shot length, contact sheets). Look at the sheets and write `references/style/NOTES.md`: pace, how captions sit, colour use, transitions, effects. Borrow grammar only; never the footage or art.
+- **For each file in `style/`:** run `zsh KIT/ref-shots.sh <video> references/style/<name>` (cuts, median shot length, contact sheets). Look at the sheets and write `references/style/NOTES.md`: pace, how captions sit, colour use, transitions, effects. Borrow grammar only; never the footage or art.
 - **`product/`:** list what's there; the episode skill asks for more when a shot needs it.
 
 ## 2. After Effects and the After Effects MCP
@@ -50,8 +50,8 @@ Ask the user to drop in what they have now; more can be added any time. Then:
    - **Without the `claude` command** (the desktop app), add the server to `mcpServers` in `~/.claude.json` instead.
    - **In AE:** Window → `mcp-bridge-auto.jsx`, tick "Auto-run commands", and keep the panel open.
    - **Restart Claude Code** so the MCP's tools load. Then ask it to "check the After Effects bridge"; it should report `versionMatch: true`.
-4. **The fallback that always works:** `KIT/run-ae.sh 'return app.version;'` runs scripts through AppleScript with no panel. The bridge panel stops responding when AE isn't the front app, so long builds use this runner. macOS asks once for permission to control After Effects; tell the user to click OK. On Windows the equivalent is `AfterFX.exe -r <script.jsx>`.
-5. **Fonts.** `KIT/run-ae.sh '$.evalFile("KIT/fonts.jsx"); return listFonts("<family>");'` gives the brand fonts' PostScript names as AE sees them. Install any that are missing before the first build.
+4. **The fallback that always works:** `zsh KIT/run-ae.sh 'return app.version;'` runs scripts through AppleScript with no panel. The bridge panel stops responding when AE isn't the front app, so long builds use this runner. macOS asks once for permission to control After Effects; tell the user to click OK. On Windows the equivalent is `AfterFX.exe -r <script.jsx>`.
+5. **Fonts.** `zsh KIT/run-ae.sh '$.evalFile("KIT/fonts.jsx"); return listFonts("<family>");'` gives the brand fonts' PostScript names as AE sees them. Install any that are missing before the first build.
 
 ## 3. Tools
 Check each; install only with a yes:
@@ -113,7 +113,7 @@ Write `<workspace>/explainer.config.json`:
 ```
 Then prove the chain with a 3-second test:
 ```
-KIT/run-ae.sh 'if (app.project && app.project.file) app.project.save(); $.evalFile("KIT/ae-lib.jsx"); app.newProject(); var K = ExplainerKit({ ep: "<workspace>", cues: { cues: { END: 3 }, lines: [] } }); K.shot("S01 Test", 0, "primary", function (c) { K.cap(c, "it", "works", 0, 0.2); }); return K.assemble({ name: "Setup test", end: 3 });'
+zsh KIT/run-ae.sh 'if (app.project && app.project.file) app.project.save(); $.evalFile("KIT/ae-lib.jsx"); app.newProject(); var K = ExplainerKit({ ep: "<workspace>", cues: { cues: { END: 3 }, lines: [] } }); K.shot("S01 Test", 0, "primary", function (c) { K.cap(c, "it", "works", 0, 0.2); }); return K.assemble({ name: "Setup test", end: 3 });'
 ```
 - Look at a frame: with the MCP's see-frame, or by rendering frames 0–60 with aerender.
 - Close the test project without saving; never `save()` an untitled project, because it opens a Save As dialog that blocks.

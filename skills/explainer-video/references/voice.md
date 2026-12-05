@@ -9,7 +9,7 @@ The voice is the clock. Every cut and caption is pinned to a spoken word.
   - Generate with `python kit/voice/vo.py script.txt --voice <voice dir> --out vo/voice`.
   - Each sentence gets four takes, scored on voice match and on words heard back; the best is kept. Output is mastered to −14 LUFS with captions.
   - Keep the watermark the model adds.
-- **scratch:** macOS speech via `kit/scratch-vo.sh`. Use it only to build and time the edit before the real voice exists, and never ship it.
+- **scratch:** macOS speech via `zsh kit/scratch-vo.sh`. Use it only to build and time the edit before the real voice exists, and never ship it.
 
 Never clone or sample a voice from someone else's recording.
 

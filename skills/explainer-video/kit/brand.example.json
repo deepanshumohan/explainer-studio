@@ -1,5 +1,5 @@
 {
-  "_readme": "Copy to brand.json in your episode folder (or the repo root) and make it yours. Colours are hex; fonts are PostScript names as After Effects lists them (File > Project Settings won't show them: select a text layer and read the font menu, or run kit/fonts.jsx).",
+  "_readme": "The setup skill copies this to brand.json in your workspace and fills it in from your brand material. Colours are hex. Fonts are PostScript names as After Effects lists them: run kit/fonts.jsx to see them.",
   "name": "Your Brand",
   "url": "example.com",
   "tagline": "Your tagline here.",
@@ -30,7 +30,7 @@
   "caption": { "keywordSize": 150, "fillerSize": 50, "x": 80, "y": 1380, "maxWidth": 860 },
 
   "voice": {
-    "kind": "tts | recording | clone (only with the speaker's written consent)",
+    "kind": "recording | tts | local (your own voice, or one you have written consent for)",
     "pace": "about 2.5 words per second",
     "energyTags": ["natural", "calm", "warm", "punchy"]
   },

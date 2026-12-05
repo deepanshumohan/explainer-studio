@@ -62,4 +62,4 @@ Claude stops for your approval on the script and on the storyboard, and otherwis
 - **Never:** it won't fake a photo of a real person, clone a voice without its owner's consent, or publish anything for you.
 
 ## Licence
-MIT
+MIT. Made by [deepanshumohan](https://github.com/deepanshumohan).

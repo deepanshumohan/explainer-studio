@@ -1,7 +1,7 @@
 # After Effects: building, rendering, mixing
 
 ## How Claude drives After Effects
-- **macOS:** `kit/run-ae.sh '<ExtendScript body ending in return …>'`. It runs the body through AppleScript's `DoScriptFile` with a one-hour timeout, so it needs no panel, no MCP bridge and no plugin. It finds the newest `/Applications/Adobe After Effects 20xx`, or uses `AE_APP` from the config. Errors come back as `ERR line N: message`.
+- **macOS:** `zsh kit/run-ae.sh '<ExtendScript body ending in return …>'`. It runs the body through AppleScript's `DoScriptFile` with a one-hour timeout, so it needs no panel, no MCP bridge and no plugin. It uses the app named in `AE_APP` (set it from the config's `ae.app`), or else the newest `/Applications/Adobe After Effects 20xx`. Errors come back as `ERR line N: message`.
 - **Windows:** write the body into a .jsx and run `"<AE folder>\Support Files\AfterFX.exe" -r <file.jsx>`.
 - **One AE setting is needed once:** Settings → Scripting & Expressions → "Allow Scripts to Write Files and Access Network". The setup skill walks the user through it.
 - Big builds take minutes. Run them in the background, and never start a second build while one is running.
@@ -69,7 +69,7 @@ function build(EP, KIT) {
 
 ## Render, mix, review
 - **Render:** `"<AE folder>/aerender" -project <aep> -comp "<comp>" -OMtemplate "H.264 - Match Render Settings - 15 Mbps" -output <mp4>`. Add `-s <frame> -e <frame>` for a test range.
-- **Review:** `kit/review.sh <mp4>` prints the length and loudness and writes a contact sheet at 2 fps. Look at the sheet: shot order, caption contrast, cuts.
+- **Review:** `zsh kit/review.sh <mp4>` prints the length and loudness and writes a contact sheet at 2 fps. Look at the sheet: shot order, caption contrast, cuts.
 - **Mix target:** −14 LUFS integrated, peak ≤ −1 dB.
   - Sound effects sit about 6 dB under the voice inside the shots.
   - If the master is hot, lower every audio layer in the main comp by the same dB (for example −2.6), save and re-render.

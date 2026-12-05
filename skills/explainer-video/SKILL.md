@@ -14,7 +14,7 @@ Everything runs on their machine with their brand, voice and image tool. The use
 
 ## Before anything
 1. Find the workspace. Read `${CLAUDE_PLUGIN_DATA}/workspace.json` (`{ "workspace": "<path>" }`), then `<workspace>/explainer.config.json` and `<workspace>/brand.json`. If any is missing, run the **explainer-setup** skill first; it takes a few minutes and is needed only once.
-2. Tools live in `${CLAUDE_SKILL_DIR}/kit`. Call this KIT; it is the same as `${CLAUDE_PLUGIN_ROOT}/skills/explainer-video/kit`. Use the python, ffmpeg and ffprobe paths from the config (pass them as `PYTHON`, `FFMPEG` and `FFPROBE`). Never ask the user to run a script; run it yourself and show the result.
+2. Tools live in `${CLAUDE_SKILL_DIR}/kit`. Call this KIT; it is the same as `${CLAUDE_PLUGIN_ROOT}/skills/explainer-video/kit`. Use the python, ffmpeg and ffprobe paths from the config (pass them as `PYTHON`, `FFMPEG` and `FFPROBE`), and pass the config's `ae.app` to `run-ae.sh` as `AE_APP`. Never ask the user to run a script; run it yourself and show the result.
 3. The episode folder is `<workspace>/episodes/<NN>-<slug>/`, with `script/ assets/ assets/gen/ assets/sfx/ vo/ ae/ render/`. Keep a `LOG.md` in it: decisions, approvals, numbers.
 
 ## The steps
@@ -26,7 +26,7 @@ Check-ins are marked ✋. Ask with AskUserQuestion, recommended option first, so
    - List the never-say items (brand.json `writing.neverSay` plus anything risky).
    - List the product's real assets from `<workspace>/references/product/` (screenshots, recordings, a character, sounds), and ask for any a shot will need.
    - Read `<workspace>/references/style/NOTES.md` for the house pace and look.
-   - If the user gives a new reference video, put it in `references/style/` and break it down with `KIT/ref-shots.sh <video> references/style/<name>` (cuts, median shot length, contact sheets). Add what to borrow as grammar (pace, composition, transitions) to NOTES.md. Never borrow the footage or art itself.
+   - If the user gives a new reference video, put it in `references/style/` and break it down with `zsh KIT/ref-shots.sh <video> references/style/<name>` (cuts, median shot length, contact sheets). Add what to borrow as grammar (pace, composition, transitions) to NOTES.md. Never borrow the footage or art itself.
 2. **Script** (`script/script.txt`):
    - Follow the arc and line rules in [references/story.md](references/story.md): one line per beat with an energy tag, about 2.5 words a second, a cold-open hook.
    - Run the humanizer skill on it if it's installed (config `humanizer`); otherwise use the plain-writing checklist in story.md. Keep every fact, number and name.
@@ -45,17 +45,17 @@ Check-ins are marked ✋. Ask with AskUserQuestion, recommended option first, so
    - **tts:** generate it with their connected tool, saying the cost first if it's paid.
    - **local:** their saved voice model. Run `python KIT/voice/vo.py script/script.txt --voice <config voice.voiceDir> --out vo/voice` in the background (about 13 s of compute per sentence). Check `vo/voice_scores.txt`: voice ≥ 0.85 is good, and low word scores on names or non-English words are the transcriber. Re-run a bad line with `--seed`.
    - If no voice is set up yet and the user wants one, run the voice step of **explainer-setup**.
-   - **scratch:** `KIT/scratch-vo.sh` to build ahead.
+   - **scratch:** `zsh KIT/scratch-vo.sh` to build ahead.
    - Save it as `vo/voice.wav`. Pad pauses where a shot needs time (`KIT/pad-pause.py`).
 6. **Cue timing:** write `cues.config.json` (a named cue for every word a cut or caption lands on), then `node KIT/cues.mjs <episode>` → `ae/cues.json`. Check that "words heard" is close to the script's count and look at any "guessed" words.
 7. **After Effects build** ([references/after-effects.md](references/after-effects.md)):
    - Write `ae/build.jsx` from the approved board, one `K.shot` per panel, starting from [references/example-build.jsx](references/example-build.jsx) and `KIT/ae-lib.jsx`.
-   - Build in the background: `KIT/run-ae.sh 'if (app.project && app.project.file) app.project.save(); app.newProject(); var EP="<episode>", KIT="<kit>"; $.evalFile(EP + "/ae/build.jsx"); var r = build(EP, KIT); app.project.save(new File(EP + "/ae/<slug>.aep")); return r;'`.
+   - Build in the background: `zsh KIT/run-ae.sh 'if (app.project && app.project.file) app.project.save(); app.newProject(); var EP="<episode>", KIT="<kit>"; $.evalFile(EP + "/ae/build.jsx"); var r = build(EP, KIT); app.project.save(new File(EP + "/ae/<slug>.aep")); return r;'`.
    - Never call `app.project.save()` on an untitled project: it opens a Save As dialog that blocks the script until someone clicks it.
    - With the After Effects MCP connected (config `ae.mcp`), use its `see-frame` and `contact-sheet` tools to look at shots while fixing them, and `check-bridge` if it stops answering. Run long builds through `run-ae.sh`, because the MCP's panel pauses when AE is in the background.
    - If the user has unsaved work open, ask before replacing it.
 8. **Master and cuts:**
-   - Render the master with aerender. Run `KIT/review.sh` and mix to −14 LUFS / ≤ −1 dB peak.
+   - Render the master with aerender. Run `zsh KIT/review.sh` and mix to −14 LUFS / ≤ −1 dB peak.
    - Make the two cuts under 30 s with `KIT/cutdown.jsx` ([references/cutdowns.md](references/cutdowns.md)): the quick product cut and the story cut. Render and review each.
 9. **Review and deliver:**
    - Look at each contact sheet, and at stills on both sides of every cut.
