@@ -1,0 +1,8 @@
+# One line per beat. The tag sets the delivery: [natural] [calm] [warm] [punchy].
+[natural] Four counts. That's the whole trick.
+[natural] Breathe in for four.
+[calm] Hold for four.
+[natural] Breathe out for four, and hold again.
+[warm] Four sides. That's why it's called box breathing.
+[natural] Our free timer draws the box for you.
+[calm] Your tagline here.

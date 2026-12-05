@@ -1,0 +1,12 @@
+{
+  "title": "Example · Box breathing in 20 seconds",
+  "panels": [
+    { "t": "0.0", "line": "Four counts. That's the whole trick.", "keyword": "4", "small": "counts", "bg": "ink", "fg": "ink", "does": "Cold open: a bright circle already counting 8 → 4, stopping on 'counts'.", "next": "MC1: push into the circle; it becomes the square's corner", "sound": "silence, then the voice" },
+    { "t": "1.9", "line": "Breathe in for four.", "keyword": "in", "small": "breathe", "bg": "primary", "does": "The square's top side draws itself, left to right, as long as the line." },
+    { "t": "3.6", "line": "Hold for four.", "keyword": "hold", "bg": "secondary", "does": "Same square, new colour world: the right side draws down." },
+    { "t": "5.0", "line": "Breathe out for four, and hold again.", "keyword": "out", "small": "breathe", "bg": "warm", "does": "Bottom side on 'out', left side on 'again'. The square closes." },
+    { "t": "7.9", "line": "Four sides. That's why it's called box breathing.", "keyword": "box breathing", "small": "that's why it's called", "bg": "paper", "fg": "ink", "smallC": "primary", "does": "Graph paper; the finished square, a dotted accent line traces it on 'box'." },
+    { "t": "11.2", "line": "Our free timer draws the box for you.", "keyword": "free", "small": "our", "bg": "bright", "fg": "ink", "smallC": "ink", "does": "A polaroid of the product UI drops in (stand-in until you add a screenshot)." },
+    { "t": "13.6", "line": "Your tagline here.", "keyword": "Your Brand", "bg": "paper", "fg": "ink", "does": "End card: brand name, URL, tagline with one accent word." }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "script": "script/script.txt",
+  "vo": "vo/voice.wav",
+  "tail": 1.6,
+  "same": { "four": "4" },
+  "cues": {
+    "w_counts": [1, "counts"],
+    "w_trick": [1, "trick"],
+    "w_in": [2, "in"],
+    "w_hold3": [3, "hold"],
+    "w_out": [4, "out"],
+    "w_again": [4, "again"],
+    "w_sides": [5, "sides"],
+    "w_box": [5, "box"],
+    "w_free": [6, "free"],
+    "w_draws": [6, "draws"],
+    "w_here": [7, "here"]
+  }
+}
