@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+# episode output never belongs in the plugin
+*.aep
+*.aep Logs/
+Auto-Save/
+*.mp4
+*.mov
+*.wav
+*.aiff
+render/
+episodes/
